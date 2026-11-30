@@ -2,7 +2,7 @@ import SongEntry from "../songentry";
 
 export function RecentSongs() {
   return (
-    <section className="flex flex-col card rounded-lg border border-[#303A31] bg-[#303A31] p-5">
+    <section className="flex flex-col card rounded-lg border border-[#3D4747] bg-[#303A3A] p-5">
       <h1 className="text-1xl font-semibold text-foreground sm:text-2xl pb-3">
         Your Recent Songs
       </h1>

@@ -1,5 +1,6 @@
 import { RecentSongs } from "@/components/dashboard/recentsongs";
 import { Events } from "@/components/dashboard/events";
+import { Practice } from "@/components/dashboard/practice";
 
 export default function Home() {
   return (
@@ -11,8 +12,9 @@ export default function Home() {
         <p className="mt-1 text-sm text-foreground/50">
           Here&apos;s what&apos;s happening with your music
         </p>
-        <div className="events flex grid grid-cols-2 gap-2 py-5">
+        <div className="events flex grid grid-cols-3 gap-4 py-5">
           <Events></Events>
+          <Practice></Practice>
         </div>
         <div className="recentsongs">
           <RecentSongs></RecentSongs>
