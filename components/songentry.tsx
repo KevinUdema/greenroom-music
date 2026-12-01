@@ -31,7 +31,7 @@ export default function SongEntry({ title, band, status }: SongEntryProps) {
         </div>
       </div>
       <p
-        className={`w-fit whitespace-nowrap rounded-full px-3 py-1 text-sm font-medium text-[#E9EDE3] ${statusBackgrounds[status]}`}
+        className={`w-fit justify-self-end whitespace-nowrap rounded-full px-3 py-1 text-sm font-medium text-[#E9EDE3] ${statusBackgrounds[status]}`}
       >
         {status}
       </p>

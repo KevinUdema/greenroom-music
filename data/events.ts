@@ -1,4 +1,10 @@
-export const events = [
+export interface Event {
+  location: string;
+  date: string;
+  time: string;
+}
+
+const events: Event[] = [
   {
     location: "Winschoten",
     date: "2026-11-18",
@@ -14,4 +20,8 @@ export const events = [
     date: "2026-11-18",
     time: "20:15",
   },
-] as const;
+];
+
+export async function getEvents(): Promise<Event[]> {
+  return events;
+}

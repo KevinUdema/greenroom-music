@@ -1,7 +1,11 @@
 import Image from "next/image";
-import { events } from "@/data/events";
+import type { Event } from "@/data/events";
 
-export function Events() {
+interface EventsProps {
+  events: Event[];
+}
+
+export function Events({ events }: EventsProps) {
   return (
     <section className="card flex flex-col rounded-lg border border-[#3A4B40] bg-[#2D4035] p-5">
       <h1 className="pb-3 text-1xl font-semibold text-foreground sm:text-2xl">

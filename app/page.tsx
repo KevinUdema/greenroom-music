@@ -1,8 +1,14 @@
 import { RecentSongs } from "@/components/dashboard/recentsongs";
 import { Events } from "@/components/dashboard/events";
 import { Practice } from "@/components/dashboard/practice";
+import { Setlists } from "@/components/dashboard/setlists";
+import { getSetlists } from "@/data/setlists";
+import { getEvents } from "@/data/events";
 
-export default function Home() {
+export default async function Home() {
+  const setlists = await getSetlists();
+  const events = await getEvents();
+
   return (
     <main className="flex flex-col bg-[#202A22] backdrop-blur-sm">
       <section className="min-w-0 p-4 sm:p-6">
@@ -13,11 +19,12 @@ export default function Home() {
           Here&apos;s what&apos;s happening with your music
         </p>
         <div className="events flex grid grid-cols-3 gap-4 py-5">
-          <Events></Events>
+          <Events events={events}></Events>
           <Practice></Practice>
         </div>
-        <div className="recentsongs">
+        <div className="grid gap-4 lg:grid-cols-2">
           <RecentSongs></RecentSongs>
+          <Setlists setlists={setlists}></Setlists>
         </div>
       </section>
     </main>
