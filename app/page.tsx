@@ -1,6 +1,7 @@
 import { RecentSongs } from "@/components/dashboard/recentsongs";
 import { Events } from "@/components/dashboard/events";
 import { Practice } from "@/components/dashboard/practice";
+import { Notes } from "@/components/dashboard/notes";
 import { Setlists } from "@/components/dashboard/setlists";
 import { getSetlists } from "@/data/setlists";
 import { getEvents } from "@/data/events";
@@ -21,6 +22,7 @@ export default async function Home() {
         <div className="events flex grid grid-cols-3 gap-4 py-5">
           <Events events={events}></Events>
           <Practice></Practice>
+          <Notes></Notes>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           <RecentSongs></RecentSongs>

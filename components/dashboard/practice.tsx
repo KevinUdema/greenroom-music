@@ -3,7 +3,7 @@ import Image from "next/image";
 export function Practice() {
   return (
     <section className="card flex flex-col rounded-lg border border-[#354B3B] bg-[#354B3B] p-5">
-      <h1 className="pb-3 text-1xl font-semibold text-foreground sm:text-2xl">
+      <h1 className="pb-3 text-xl font-semibold text-foreground sm:text-2xl">
         Practice this week!
       </h1>
       <div className="flex items-center gap-3 border-b border-[#E9EDE3]/20 pb-4 text-[#E9EDE3]">

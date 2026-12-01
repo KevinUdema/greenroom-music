@@ -8,7 +8,7 @@ interface EventsProps {
 export function Events({ events }: EventsProps) {
   return (
     <section className="card flex flex-col rounded-lg border border-[#3A4B40] bg-[#2D4035] p-5">
-      <h1 className="pb-3 text-1xl font-semibold text-foreground sm:text-2xl">
+      <h1 className="pb-3 text-xl font-semibold text-foreground sm:text-2xl">
         Upcoming events!
       </h1>
       <ul className="text-[#E9EDE3]">

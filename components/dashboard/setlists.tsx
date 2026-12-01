@@ -7,7 +7,7 @@ interface SetlistsProps {
 export function Setlists({ setlists }: SetlistsProps) {
   return (
     <section className="card flex flex-col rounded-lg border border-[#3D4747] bg-[#303A3A] p-5">
-      <h1 className="pb-3 text-1xl font-semibold text-foreground sm:text-2xl">
+      <h1 className="pb-3 text-xl font-semibold text-foreground sm:text-2xl">
         Your Setlists
       </h1>
       <div className="flex flex-col gap-2 text-[#E9EDE3]">
