@@ -18,11 +18,11 @@ export function RecentSongs() {
           band="Stagebraeker"
           status="Not Started"
         />
-        <SongEntry
+        {/* <SongEntry
           title="The Northstar"
           band="Stagebraeker"
           status="Completed"
-        />
+        /> */}
       </div>
     </section>
   );

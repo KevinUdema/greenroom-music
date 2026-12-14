@@ -1,7 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Note } from "@/data/notes";
 
-export function Notes() {
+interface NotesProps {
+  notes: Note[];
+}
+
+export function Notes({ notes }: NotesProps) {
+  const recentNotes = [...notes]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 2);
   return (
     <section className="card flex flex-col rounded-lg border border-[#354B3B] bg-[#354B3B] p-5">
       <div className="flex items-center justify-between">
@@ -28,12 +36,12 @@ export function Notes() {
         <input
           type="text"
           placeholder="Add note..."
-          className="min-w-0 h-10 p-2 flex-1 rounded border border-[#66705F] p-1 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#66705F]"
+          className="h-10 min-w-0 flex-1 rounded border border-[#66705F] bg-[#202A22] px-4 text-sm text-[#E9EDE3] shadow-inner transition-colors placeholder:text-[#b9c9bf] focus:border-[#b9c9bf] focus:outline-none focus:ring-2 focus:ring-[#b9c9bf]/30"
         />
         <button
           type="button"
           aria-label="Add note"
-          className="rounded h-10 w-10 p-0 inline-flex items-cetner justify-center border border-[#66705F] bg-[#202A22] text-[#E9EDE3] transition-colors hover:bg-[#66705F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9EDE3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#354B3B] cursor-pointer"
+          className="rounded h-10 w-10 p-0 inline-flex items-center justify-center border border-[#66705F] bg-[#202A22] text-[#E9EDE3] transition-colors hover:bg-[#66705F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9EDE3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#354B3B] cursor-pointer"
         >
           <Image
             src="/icons/send.svg"
@@ -44,6 +52,29 @@ export function Notes() {
           />
         </button>
       </div>
+      <ul className="my-2 flex w-full flex-col gap-2">
+        {recentNotes.map((note, index) => {
+          const date = new Date(`${note.date}T12:00:00`);
+          const formattedDate = new Intl.DateTimeFormat("en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          }).format(date);
+
+          return (
+            <li
+              key={`${note.date}-${note.song}-${index}`}
+              className="flex h-24 w-full flex-col rounded-lg border border-[#66705F] bg-[#202A22] p-3 text-sm text-[#E9EDE3]"
+            >
+              <p className="line-clamp-2">{note.noteText}</p>
+              <span className="mt-auto pt-2 text-xs font-medium text-[#b9c9bf]">
+                {note.song} ·{" "}
+                <time dateTime={note.date}>{formattedDate}</time>{" "}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

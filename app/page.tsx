@@ -5,10 +5,12 @@ import { Notes } from "@/components/dashboard/notes";
 import { Setlists } from "@/components/dashboard/setlists";
 import { getSetlists } from "@/data/setlists";
 import { getEvents } from "@/data/events";
+import { getNotes } from "@/data/notes";
 
 export default async function Home() {
   const setlists = await getSetlists();
   const events = await getEvents();
+  const notes = await getNotes();
 
   return (
     <main className="flex flex-col bg-[#202A22] backdrop-blur-sm">
@@ -22,7 +24,7 @@ export default async function Home() {
         <div className="events flex grid grid-cols-3 gap-4 py-5">
           <Events events={events}></Events>
           <Practice></Practice>
-          <Notes></Notes>
+          <Notes notes={notes}></Notes>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           <RecentSongs></RecentSongs>
