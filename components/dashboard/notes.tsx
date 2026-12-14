@@ -24,6 +24,26 @@ export function Notes() {
           />
         </Link>
       </div>
+      <div className="my-2 flex items-center gap-2">
+        <input
+          type="text"
+          placeholder="Add note..."
+          className="min-w-0 h-10 p-2 flex-1 rounded border border-[#66705F] p-1 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#66705F]"
+        />
+        <button
+          type="button"
+          aria-label="Add note"
+          className="rounded h-10 w-10 p-0 inline-flex items-cetner justify-center border border-[#66705F] bg-[#202A22] text-[#E9EDE3] transition-colors hover:bg-[#66705F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9EDE3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#354B3B] cursor-pointer"
+        >
+          <Image
+            src="/icons/send.svg"
+            alt=""
+            width={20}
+            height={20}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
     </section>
   );
 }
