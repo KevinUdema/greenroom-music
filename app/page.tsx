@@ -6,11 +6,13 @@ import { Setlists } from "@/components/dashboard/setlists";
 import { getSetlists } from "@/data/setlists";
 import { getEvents } from "@/data/events";
 import { getNotes } from "@/data/notes";
+import { getSongs } from "@/data/songs";
 
 export default async function Home() {
   const setlists = await getSetlists();
   const events = await getEvents();
   const notes = await getNotes();
+  const songs = await getSongs();
 
   return (
     <main className="flex flex-col bg-[#202A22] backdrop-blur-sm">
@@ -27,7 +29,7 @@ export default async function Home() {
           <Notes notes={notes}></Notes>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
-          <RecentSongs></RecentSongs>
+          <RecentSongs songs={songs}></RecentSongs>
           <Setlists setlists={setlists}></Setlists>
         </div>
       </section>

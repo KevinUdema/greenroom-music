@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-type SongStatus = "In Progress" | "Completed" | "Not Started";
+import type { SongStatus } from "@/data/songs";
 
 const statusBackgrounds: Record<SongStatus, string> = {
   "In Progress": "bg-blue-700",
