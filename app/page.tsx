@@ -15,8 +15,8 @@ export default async function Home() {
   const songs = await getSongs();
 
   return (
-    <main className="flex flex-col bg-[#202A22] backdrop-blur-sm">
-      <section className="min-w-0 p-4 sm:p-6">
+    <main className="flex min-h-full flex-col bg-[#202A22] backdrop-blur-sm">
+      <section className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
         <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">
           Welcome to Greenroom Music
         </h1>
@@ -28,7 +28,7 @@ export default async function Home() {
           <Practice></Practice>
           <Notes notes={notes}></Notes>
         </div>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid flex-1 gap-4 lg:grid-cols-2">
           <RecentSongs songs={songs}></RecentSongs>
           <Setlists setlists={setlists}></Setlists>
         </div>
